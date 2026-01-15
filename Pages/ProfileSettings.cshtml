@@ -1,0 +1,126 @@
+@page
+@model WebApplication2.Pages.ProfileSettingsModel
+@{
+    ViewData["Title"] = "Profile Settings";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-user-cog me-2"></i>Profile Settings</h3>
+                </div>
+                <div class="card-body">
+                    @if (Model.SuccessMessage != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="fas fa-check-circle me-2"></i>@Model.SuccessMessage
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    @if (Model.ErrorMessage != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="fas fa-exclamation-circle me-2"></i>@Model.ErrorMessage
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    <form method="post">
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                        <!-- Username (Read-only) -->
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-user me-2"></i>Username
+                            </label>
+                            <input type="text" class="form-control" value="@Model.CurrentProfile?.Username" readonly />
+                            <small class="form-text text-muted">Username cannot be changed</small>
+                        </div>
+
+                        <!-- Display Name -->
+                        <div class="mb-3">
+                            <label asp-for="ProfileInput.DisplayName" class="form-label">
+                                <i class="fas fa-id-card me-2"></i>Display Name
+                            </label>
+                            <input asp-for="ProfileInput.DisplayName" class="form-control" placeholder="Enter your display name" />
+                            <span asp-validation-for="ProfileInput.DisplayName" class="text-danger"></span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label asp-for="ProfileInput.Email" class="form-label">
+                                <i class="fas fa-envelope me-2"></i>Email Address
+                            </label>
+                            <input asp-for="ProfileInput.Email" class="form-control" placeholder="Enter your email" />
+                            <span asp-validation-for="ProfileInput.Email" class="text-danger"></span>
+                        </div>
+
+                        <!-- Bio -->
+                        <div class="mb-3">
+                            <label asp-for="ProfileInput.Bio" class="form-label">
+                                <i class="fas fa-info-circle me-2"></i>Bio
+                            </label>
+                            <textarea asp-for="ProfileInput.Bio" class="form-control" rows="4" 
+                                      placeholder="Tell us about yourself..."></textarea>
+                            <span asp-validation-for="ProfileInput.Bio" class="text-danger"></span>
+                        </div>
+
+                        <!-- Profile Picture URL -->
+                        <div class="mb-3">
+                            <label asp-for="ProfileInput.ProfilePicture" class="form-label">
+                                <i class="fas fa-image me-2"></i>Profile Picture URL
+                            </label>
+                            <input asp-for="ProfileInput.ProfilePicture" class="form-control" 
+                                   placeholder="Enter image URL or leave default" />
+                            <span asp-validation-for="ProfileInput.ProfilePicture" class="text-danger"></span>
+                            <small class="form-text text-muted">Leave empty to keep default avatar</small>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Password Change Section -->
+                        <h5 class="mb-3"><i class="fas fa-lock me-2"></i>Change Password</h5>
+                        
+                        <div class="mb-3">
+                            <label asp-for="ProfileInput.CurrentPassword" class="form-label">Current Password</label>
+                            <input asp-for="ProfileInput.CurrentPassword" class="form-control" 
+                                   placeholder="Enter current password (optional)" />
+                            <span asp-validation-for="ProfileInput.CurrentPassword" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ProfileInput.NewPassword" class="form-label">New Password</label>
+                            <input asp-for="ProfileInput.NewPassword" class="form-control" 
+                                   placeholder="Enter new password (optional)" />
+                            <span asp-validation-for="ProfileInput.NewPassword" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="ProfileInput.ConfirmPassword" class="form-label">Confirm New Password</label>
+                            <input asp-for="ProfileInput.ConfirmPassword" class="form-control" 
+                                   placeholder="Confirm new password" />
+                            <span asp-validation-for="ProfileInput.ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <a asp-page="/Profile" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Profile
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

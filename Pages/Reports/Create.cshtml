@@ -1,0 +1,121 @@
+@page
+@model WebApplication2.Pages.Reports.CreateModel
+
+@{
+    ViewData["Title"] = "Create Report";
+    ViewData["ShowBreadcrumb"] = true;
+}
+
+@section Breadcrumb {
+    <li class="breadcrumb-item"><a asp-page="/Index">Home</a></li>
+    <li class="breadcrumb-item"><a asp-page="./Index">Reports</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Create</li>
+}
+
+<div class="page-header">
+    <h1 class="page-title">
+        <i class="fas fa-plus-circle" aria-hidden="true"></i>
+        Create New Report
+    </h1>
+    <div class="page-actions">
+        <a asp-page="Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to List
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 col-xl-6">
+        <div class="section-card">
+            <h2 class="section-title">
+                <i class="fas fa-file-alt" aria-hidden="true"></i>
+                Report Information
+            </h2>
+            
+            <form method="post" aria-label="Create report form">
+                <div asp-validation-summary="ModelOnly" class="validation-summary-errors" role="alert" aria-live="assertive"></div>
+                
+                <div class="form-group mb-4">
+                    <label asp-for="Report.ReportName" class="form-label required">
+                        <i class="fas fa-signature me-1" aria-hidden="true"></i>
+                        @Html.DisplayNameFor(model => model.Report.ReportName)
+                        <span class="text-danger" aria-label="required">*</span>
+                    </label>
+                    <input asp-for="Report.ReportName" 
+                           class="form-control" 
+                           placeholder="Enter a descriptive name for your report"
+                           maxlength="100"
+                           aria-required="true"
+                           aria-describedby="reportNameHelp" />
+                    <span asp-validation-for="Report.ReportName" class="text-danger" role="alert"></span>
+                    <small id="reportNameHelp" class="form-text text-muted">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Choose a clear, descriptive name (max 100 characters)
+                    </small>
+                </div>
+                
+                <div class="alert alert-info" role="alert">
+                    <i class="fas fa-lightbulb"></i>
+                    <div>
+                        <strong>Tips for creating reports:</strong>
+                        <ul class="mb-0 mt-2">
+                            <li>Use descriptive names that clearly indicate the report's purpose</li>
+                            <li>Include dates or periods if the report is time-specific</li>
+                            <li>Follow your organization's naming conventions</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="form-group mb-3">
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-save"></i> Create Report
+                        </button>
+                        <a asp-page="Index" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Help Section -->
+        <div class="section-card mt-4">
+            <h3 class="section-title">
+                <i class="fas fa-question-circle" aria-hidden="true"></i>
+                Need Help?
+            </h3>
+            <p>If you encounter any issues while creating a report, please contact our support team.</p>
+            <a href="#" class="btn btn-info">
+                <i class="fas fa-life-ring"></i> Contact Support
+            </a>
+        </div>
+    </div>
+    
+    <!-- Sidebar with additional info -->
+    <div class="col-lg-4 col-xl-6 mt-4 mt-lg-0">
+        <div class="section-card">
+            <h3 class="section-title">
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                About Reports
+            </h3>
+            <p>Reports help you track and analyze robot activities, events, and performance metrics.</p>
+            <hr />
+            <h4 class="h6 mb-3">
+                <i class="fas fa-check-circle text-success me-2"></i>
+                What you can do with reports:
+            </h4>
+            <ul class="mb-0">
+                <li>Track robot activity over time</li>
+                <li>Monitor event participation</li>
+                <li>Generate analytics and insights</li>
+                <li>Export data for external analysis</li>
+                <li>Share findings with your team</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

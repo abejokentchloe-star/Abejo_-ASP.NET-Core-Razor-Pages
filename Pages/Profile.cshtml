@@ -1,0 +1,113 @@
+@page
+@model WebApplication2.Pages.ProfileModel
+@{
+    ViewData["Title"] = "User Profile";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            <!-- Profile Card -->
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <img src="@Model.UserProfile?.ProfilePicture" alt="Profile Picture" 
+                         class="rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                    <h4 class="card-title">@Model.UserProfile?.DisplayName</h4>
+                    <p class="text-muted">@@@Model.UserProfile?.Username</p>
+                    <p class="card-text">
+                        <i class="fas fa-envelope me-2"></i>@Model.UserProfile?.Email
+                    </p>
+                    <hr>
+                    <p class="card-text text-muted small">
+                        <i class="fas fa-clock me-2"></i>Last Login: @Model.UserProfile?.LastLogin.ToString("MMM dd, yyyy HH:mm")
+                    </p>
+                    <div class="d-grid gap-2">
+                        <a asp-page="/ProfileSettings" class="btn btn-primary">
+                            <i class="fas fa-edit me-2"></i>Edit Profile
+                        </a>
+                        <a asp-page="/FinalHomepage" class="btn btn-outline-secondary">
+                            <i class="fas fa-home me-2"></i>Go to Homepage
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <!-- Profile Details Card -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-user-circle me-2"></i>Profile Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Username:</strong></div>
+                        <div class="col-md-8">@Model.UserProfile?.Username</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Display Name:</strong></div>
+                        <div class="col-md-8">@Model.UserProfile?.DisplayName</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Email Address:</strong></div>
+                        <div class="col-md-8">@Model.UserProfile?.Email</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Bio:</strong></div>
+                        <div class="col-md-8">
+                            @if (!string.IsNullOrEmpty(Model.UserProfile?.Bio))
+                            {
+                                @Model.UserProfile.Bio
+                            }
+                            else
+                            {
+                                <span class="text-muted">No bio added yet.</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions Card -->
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-grid">
+                                <a asp-page="/Reports/Index" class="btn btn-outline-primary">
+                                    <i class="fas fa-file-alt me-2"></i>View Reports
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-grid">
+                                <a asp-page="/ProfileSettings" class="btn btn-outline-warning">
+                                    <i class="fas fa-cog me-2"></i>Account Settings
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-grid">
+                                <a asp-page="/Privacy" class="btn btn-outline-info">
+                                    <i class="fas fa-shield-alt me-2"></i>Privacy Policy
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-grid">
+                                <form method="post" asp-page-handler="Logout" class="mb-0">
+                                    <button type="submit" class="btn btn-outline-danger w-100">
+                                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
